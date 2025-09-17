@@ -1,0 +1,469 @@
+/* Estilo base para el body */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fafafa; /* Fondo ligeramente gris claro */
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.5s ease-in-out; /* Desvanecimiento en el fondo */
+}
+
+body.scrolled {
+    background-color: #003057; /* Fondo azul al hacer scroll */
+}
+
+/* Navbar */
+.navbar {
+    background: url('../img/navbar.png') no-repeat center center; /* Usa la imagen como fondo */
+    background-size: cover; /* Asegúrate de que la imagen cubra todo el navbar */
+    color: white;
+    padding: 30px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Sombra intensa */
+    transition: box-shadow 0.3s ease, background 0.3s ease; 
+}
+
+.navbar img {
+    height: 70px;
+    position: absolute;
+    right: 20px;
+    transition: transform 0.3s ease;
+}
+
+.navbar img:hover {
+    transform: rotate(360deg);
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 28px;
+    text-align: center;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #FFFF;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar h1:hover {
+    color: #e63946;
+    transform: scale(1.2);
+}
+
+/* Combobox para las opciones */
+.navbar select {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    position: absolute;
+    left: 20px;
+    background-color: #e63946;
+    color: #FFFF;
+    border: none;
+    padding: 10px 10px;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar select:hover {
+    background-color: #ff4c4c;
+    transform: scale(1.1);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar select option {
+    background-color: #003057; /* Fondo azul para las opciones */
+    color: white;
+}
+
+/* Estilo para los botones */
+.boton {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 400px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Efecto al pasar el mouse sobre los botones */
+.boton:hover {
+    background-color: #ff4c4c;
+    transform: scale(1.05);
+}
+
+/* Contenedor principal */
+.container {
+    text-align: center;
+    padding: 60px 20px;
+    flex-grow: 1;
+    color: #003057;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+/* Título */
+h2 {
+    color: #003057;
+    font-size: 50px;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: bounceInDown .5s ease;
+    font-weight: bold;
+}
+
+/* Contenedor de tarjetas */
+.tarjetas-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Muestra 3 columnas */
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out;
+}
+
+.tarjeta {
+    background-color: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden; /* Esconde lo que sobresalga */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.tarjeta-imagen img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.tarjeta-imagen img:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2); /* Aumenta el brillo */
+}
+
+.tarjeta-datos h3 {
+    font-size: 22px;
+    margin: 10px 0;
+    color: #003057;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.tarjeta-datos p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Estilo del modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 48, 87, 0.8); /* Azul semi-transparente */
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.5s ease;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 500px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    animation: zoomIn 0.5s ease;
+}
+
+.modal-content img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    color: #ff4c4c;
+    font-size: 24px;
+}
+
+.close:hover {
+    color: #e63946;
+}
+
+/* Animations */
+@keyframes bounceInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 768px) {
+    .tarjetas-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en pantallas medianas */
+    }
+}
+
+@media (max-width: 600px) {
+    .tarjetas-container {
+        grid-template-columns: 1fr; /* 1 columna en pantallas pequeñas */
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #D92332;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    position: relative;
+}
+
+footer.visible {
+    opacity: 1;
+}
+
+/* Desvanecimiento en el scroll */
+body.scrolled footer {
+    opacity: 1;
+}
+
+/* Efecto de scroll */
+@media (min-width: 768px) {
+    .container {
+        transition: transform 0.5s ease-in-out;
+    }
+    body.scrolled .container {
+        transform: translateY(10px); /* Desplaza el contenido al hacer scroll */
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background-color: #003057;
+        color: white;
+    }
+
+    .navbar img {
+        width: 40px; /* Logo más pequeño en móviles */
+        height: auto;
+    }
+
+    #title {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    /* Bienvenida */
+    .bienvenida h2 {
+        text-align: center;
+        font-size: 18px;
+        margin-top: 20px;
+    }
+
+    /* Carrusel */
+    .carousel-container {
+        width: 100%;
+        margin-top: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .carousel {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel img {
+        width: 100%;
+        height: auto;
+    }
+
+    .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        padding: 10px;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    .prev {
+        left: 10px;
+    }
+
+    .next {
+        right: 10px;
+    }
+
+    .prev:hover, .next:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    /* Selector de carrera */
+    .selector-carrera {
+        margin-top: 20px;
+        padding: 0 10px;
+    }
+
+    #select-carrera {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    /* Tarjetas de resultados */
+    .tarjetas-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .tarjeta {
+        width: 90%;
+        margin: 10px;
+        background-color: white;
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .tarjeta-imagen img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .tarjeta-datos h3 {
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    .tarjeta-datos p {
+        font-size: 14px;
+        color: #555;
+    }
+
+    /* Botón de descargar PDF */
+    #btn-descargar {
+        padding: 12px 20px;
+        background-color: #003057;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 5px;
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 14px;
+    }
+
+    #btn-descargar:hover {
+        background-color: #e63946;
+    }
+
+    footer {
+        padding: 10px;
+        text-align: center;
+        font-size: 12px;
+        color: #555;
+        margin-top: 20px;
+    }
+}

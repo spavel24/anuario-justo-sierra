@@ -1,0 +1,15 @@
+# Node modules
+node_modules/
+
+# Logs
+*.log
+
+# Vite cache / build
+dist/
+.vite/
+
+# Archivos de sistema
+.DS_Store
+
+# Archivos de PHP que quieras ignorar (opcional)
+.env
